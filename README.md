@@ -1,73 +1,78 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="200" alt="Nest Logo" /></a>
-</p>
+# Food Delivery API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A containerized backend prototype for a food delivery platform, built with NestJS, TypeScript, PostgreSQL and TypeORM.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://coveralls.io/github/nestjs/nest?branch=master" target="_blank"><img src="https://coveralls.io/repos/github/nestjs/nest/badge.svg?branch=master#9" alt="Coverage" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Features
 
-## Description
+- User CRUD operations
+- Restaurant CRUD operations
+- Restaurant-specific menu creation, retrieval and deletion
+- Restaurant and address relationships
+- PostgreSQL persistence and Docker Compose development environment
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Technology stack
 
-## Installation
+NestJS 10 · TypeScript · TypeORM · PostgreSQL · Docker · pgAdmin · Jest
 
-```bash
-$ npm install
+## Architecture
+
+The application uses NestJS modules, controllers, services, DTOs and TypeORM entities.
+
+```text
+src/
+  user/
+  restaurants/
+  menu/
+  address/
+  app.module.ts
 ```
 
-## Running the app
+## Getting started
+
+Prerequisites: Docker with Compose, or Node.js and PostgreSQL for local development.
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+git clone https://github.com/Fadin15/food-delivery-api.git
+cd food-delivery-api
+cp .env.example .env
 ```
 
-## Test
+On PowerShell, use `Copy-Item .env.example .env` instead of `cp` if needed.
+
+Set unique PostgreSQL and pgAdmin passwords in your local .env file before starting:
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+docker compose up --build -d
+docker compose ps
 ```
 
-## Support
+The Compose configuration maps the API to port 8080 and pgAdmin to localhost port 80. PostgreSQL is exposed only on localhost port 5432. In pgAdmin, use the configured database credentials and the host postgres.
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+For local development outside Docker, configure DB_HOST and the database credentials in .env, then run:
 
-## Stay in touch
+```bash
+npm ci
+npm run start:dev
+```
 
-- Author - [Kamil Myśliwiec](https://kamilmysliwiec.com)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+## Build and tests
 
-## License
+```bash
+npm ci
+npm run build
+npm test
+```
 
-Nest is [MIT licensed](LICENSE).
+Test files are present; coverage and successful execution have not been verified.
+
+## Security and limitations
+
+- Never commit .env or real credentials.
+- Rotate credentials previously exposed in Git history. Updating current files does not erase historical secrets.
+- TypeORM schema synchronization is enabled only in development; use migrations before production deployment.
+- This is a prototype: standalone address CRUD is incomplete, menu deletion needs stronger ownership validation, and ordering, cart, payments, delivery tracking and authentication are not implemented.
+- Do not deploy publicly without authentication, authorization, validation and further security testing.
+
+## Author
+
+[Fadin](https://github.com/Fadin15)
