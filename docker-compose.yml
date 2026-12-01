@@ -1,38 +1,35 @@
-#-- Active: 1700026224769@@127.0.0.1@5432@db@public
-version: '3.9'
 services:
   postgres:
-    container_name: postgres
     image: postgres
     restart: always
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: fadin123
-      POSTGRES_DB: docker-db
+      POSTGRES_USER: ${POSTGRES_USER:?Required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Required}
+      POSTGRES_DB: ${POSTGRES_DB:?Required}
     ports:
-      - 5432:5432  
-  pgadmin: 
-    container_name: pgadmin
+      - "127.0.0.1:5432:5432"
+  pgadmin:
     image: dpage/pgadmin4
     restart: always
     environment:
-      PGADMIN_DEFAULT_EMAIL: fadinm.20.abca@acharya.ac.in
-      PGADMIN_DEFAULT_PASSWORD: password
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:?Required}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?Required}
     ports:
-      - 80:80  
-
-
-
+      - "127.0.0.1:80:80"
   api:
     build:
-      dockerfile: Dockerfile
       context: .
+      dockerfile: Dockerfile
     depends_on:
       - postgres
     environment:
-      DATABASE_URL: postgres://postgres:fadin123@postgres:5432/docker-db
+      DB_HOST: postgres
+      DB_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER:?Required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Required}
+      POSTGRES_DB: ${POSTGRES_DB:?Required}
       NODE_ENV: development
       PORT: 3000
     ports:
       - "8080:3000"
-    restart: always  
+    restart: always
